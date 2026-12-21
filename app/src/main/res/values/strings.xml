@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">榴知</string>
+    <string name="home_subtitle">会理石榴智能决策 Android 客户端</string>
+    <string name="home_base_status">工程底座已启动。\n\n后续按 docs/团队分工与协作规范.md 推进：成员1维护公共网络层与底座，成员2–5按模块开发页面并对接现有后端接口。</string>
+</resources>
