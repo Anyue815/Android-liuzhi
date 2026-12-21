@@ -87,6 +87,7 @@ Windows 使用：
 - 已建立可编译运行的 Android 工程底座（`assembleDebug` 通过）。
 - 启动页为占位页，9 个业务页面按 `docs/团队分工与协作规范.md` 分工开发。
 - 课程交付基线文档：`docs/requirements/榴知_Android客户端_需求规格说明书.docx`、`docs/presentation/榴知_Android客户端_期末项目汇报.pptx`。
+- 一周内交付时，按 [`docs/团队分工与协作规范.md`](docs/团队分工与协作规范.md) 第 10 节“一周冲刺版执行方案”执行。
 
 ## 协作约定
 
