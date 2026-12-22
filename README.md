@@ -27,10 +27,10 @@ Android-liuzhi/
 │     ├─ AndroidManifest.xml
 │     ├─ java/com/liuzhi/android/
 │     │  ├─ MainActivity.kt
-│     │  ├─ ui/common/          # 通用状态视图、主题组件（成员1）
-│     │  ├─ ui/feature/         # 按模块分包的页面与 ViewModel（成员2–5）
+│     │  ├─ ui/common/          # 通用状态视图、主题组件（成员2）
+│     │  ├─ ui/feature/         # 按模块分包的页面与 ViewModel（成员1–5）
 │     │  ├─ data/remote/        # ApiService、拦截器、SSE、DTO（成员1维护公共层）
-│     │  ├─ data/local/         # SessionStore、Room、缓存（成员2主责）
+│     │  ├─ data/local/         # SessionStore（成员3）、地块摘要 Room（成员2）
 │     │  ├─ domain/model/       # 领域模型
 │     │  └─ util/               # 权限、格式化、图片处理
 │     └─ res/                   # 布局、颜色、主题、图标、网络安全配置
