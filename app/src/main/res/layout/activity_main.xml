@@ -34,4 +34,15 @@
         android:text="@string/home_base_status"
         android:textColor="@color/text_secondary"
         android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/btnPreviewPlots"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/bg_button_primary"
+        android:minHeight="@dimen/touch_target_min"
+        android:text="进入我的地块（成员2 模块预览）"
+        android:textColor="#FFFFFF"
+        android:textSize="@dimen/text_md" />
 </LinearLayout>

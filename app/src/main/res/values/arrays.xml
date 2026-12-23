@@ -1,0 +1,37 @@
+<resources>
+    <!-- 20 种土壤枚举，照搬小程序 pages/plot/index.js SOIL_TYPES -->
+    <string-array name="soil_types">
+        <item>壤土</item>
+        <item>砂壤土</item>
+        <item>砾质壤土</item>
+        <item>黏壤土</item>
+        <item>黏土</item>
+        <item>砂土</item>
+        <item>红壤</item>
+        <item>山地红壤</item>
+        <item>褐红壤</item>
+        <item>砂质红壤</item>
+        <item>紫色土</item>
+        <item>黄壤</item>
+        <item>黄绵土</item>
+        <item>水稻土</item>
+        <item>棕壤</item>
+        <item>潮土</item>
+        <item>褐土</item>
+        <item>栗钙土</item>
+        <item>黑土</item>
+        <item>砖红壤</item>
+    </string-array>
+
+    <!-- 品种选择弹层的 UI 预览数据；成员5 的 /api/varieties 就绪后替换为真实接口 -->
+    <string-array name="preview_varieties">
+        <item>会理青皮软籽</item>
+        <item>突尼斯软籽</item>
+        <item>中石榴1号</item>
+        <item>中石榴4号</item>
+        <item>临潼天红蛋</item>
+        <item>叶城大籽</item>
+        <item>蒙自甜绿籽</item>
+        <item>玛瑙籽</item>
+    </string-array>
+</resources>

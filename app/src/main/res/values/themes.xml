@@ -1,9 +1,23 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- 固定浅色主题；大字模式通过 BaseActivity 的 fontScale 包装全局生效，不逐页写死字号 -->
     <style name="Theme.LiuzhiAndroid" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/olive_green</item>
         <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">@color/brand_gradient_end</item>
         <item name="android:windowBackground">@color/page_background</item>
+        <item name="android:colorBackground">@color/page_background</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
         <item name="android:statusBarColor">@color/olive_green</item>
         <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+        <item name="materialAlertDialogTheme">@style/Theme.LiuzhiAndroid.AlertDialog</item>
+    </style>
+
+    <style name="Theme.LiuzhiAndroid.AlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/olive_green</item>
+        <item name="android:background">@color/sheet_background</item>
     </style>
 </resources>

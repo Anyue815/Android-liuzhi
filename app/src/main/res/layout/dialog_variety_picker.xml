@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#FFFFFF"
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="4dp"
+        android:background="@color/form_stroke" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="选择品种"
+            android:textColor="@color/form_text"
+            android:textSize="@dimen/text_lg"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/varietyCancel"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:text="取消"
+            android:textColor="@color/form_hint"
+            android:textSize="@dimen/text_md" />
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/varietySearch"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_target_min"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_search_bar"
+        android:hint="搜索品种名"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:textColor="@color/form_text"
+        android:textColorHint="@color/form_placeholder"
+        android:textSize="@dimen/text_md" />
+
+    <ListView
+        android:id="@+id/varietyList"
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        android:layout_marginTop="8dp"
+        android:divider="@color/form_divider"
+        android:dividerHeight="1dp" />
+
+    <TextView
+        android:id="@+id/varietyEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        android:gravity="center"
+        android:text="没有匹配的品种"
+        android:textColor="@color/form_placeholder"
+        android:textSize="@dimen/text_md"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/varietyFoot"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="未选择"
+            android:textColor="@color/form_hint"
+            android:textSize="@dimen/text_sm" />
+
+        <TextView
+            android:id="@+id/varietyConfirm"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/touch_target_min"
+            android:background="@color/form_green"
+            android:gravity="center"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="确定"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/text_md" />
+    </LinearLayout>
+</LinearLayout>

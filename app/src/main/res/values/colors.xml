@@ -1,7 +1,51 @@
 <resources>
+    <!-- 工程底座已有主色（成员1 定义，保留） -->
     <color name="olive_green">#6B8E4E</color>
     <color name="olive_green_dark">#4A5D4A</color>
     <color name="page_background">#FCFAF5</color>
     <color name="text_primary">#2D3A2D</color>
     <color name="text_secondary">#6B8060</color>
+
+    <!-- 视觉规范：对齐小程序 app.wxss -->
+    <color name="plots_background">#FAF6EC</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="card_stroke">#F0E8D4</color>
+    <color name="card_shadow">#14A8C9A0</color>
+    <color name="title_green">#5A7A52</color>
+    <color name="text_muted">#9AA89A</color>
+
+    <color name="brand_gradient_start">#A8C9A0</color>
+    <color name="brand_gradient_end">#7FB069</color>
+    <color name="secondary_bg">#F5EDD8</color>
+    <color name="secondary_text">#8B7355</color>
+    <color name="secondary_stroke">#E0D4B0</color>
+    <color name="input_stroke">#E8DFC5</color>
+    <color name="input_bg">#FFFDF6</color>
+    <color name="add_tile_stroke">#C9B98A</color>
+    <color name="add_tile_plus">#A89968</color>
+
+    <!-- 彩色圆角图标底（与首页四宫格一致） -->
+    <color name="icon_green">#7FB069</color>
+    <color name="icon_orange">#E0A458</color>
+    <color name="icon_blue">#6FA8BD</color>
+    <color name="icon_red">#D98B88</color>
+    <color name="icon_purple">#A98BC7</color>
+
+    <!-- 表单控件与选择态（对齐 pages/plot/index.wxss） -->
+    <color name="form_green">#2F855A</color>
+    <color name="form_green_bg">#E6F4EA</color>
+    <color name="form_stroke">#CBD5E0</color>
+    <color name="form_divider">#E2E8F0</color>
+    <color name="form_text">#2D3748</color>
+    <color name="form_hint">#718096</color>
+    <color name="form_placeholder">#A0AEC0</color>
+    <color name="sheet_background">#FFFDF6</color>
+    <color name="sheet_group_bg">#F2F4F7</color>
+    <color name="mask">#66000000</color>
+    <color name="danger">#C53030</color>
+
+    <!-- 行情涨跌色（沿用小程序取值） -->
+    <color name="market_up">#2F855A</color>
+    <color name="market_down">#DD6B20</color>
+    <color name="market_flat">#3182CE</color>
 </resources>
