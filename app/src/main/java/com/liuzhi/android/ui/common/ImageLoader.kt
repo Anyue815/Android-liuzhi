@@ -1,10 +1,10 @@
 package com.liuzhi.android.ui.common
 
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.widget.ImageView
 import androidx.annotation.DrawableRes
 import com.liuzhi.android.R
+import com.liuzhi.android.util.ImageUtils
 import java.io.File
 
 /**
@@ -21,7 +21,8 @@ object ImageLoader {
     fun load(
         imageView: ImageView,
         url: String?,
-        @DrawableRes placeholder: Int = DEFAULT_PLACEHOLDER
+        @DrawableRes placeholder: Int = DEFAULT_PLACEHOLDER,
+        radiusDp: Float = 0f
     ) {
         // TODO: Glide.with(imageView).load(url).placeholder(placeholder).error(placeholder).into(imageView)
         imageView.setImageResource(placeholder)
@@ -30,20 +31,11 @@ object ImageLoader {
     fun loadLocal(
         imageView: ImageView,
         file: File?,
-        @DrawableRes placeholder: Int = DEFAULT_PLACEHOLDER
+        @DrawableRes placeholder: Int = DEFAULT_PLACEHOLDER,
+        radiusDp: Float = 0f
     ) {
-        // TODO: Glide 加载本地文件并按显示尺寸压缩（长图防 OOM）
-        if (file == null || !file.exists()) {
+        if (!ImageUtils.loadLocal(imageView, file, radiusDp)) {
             imageView.setImageResource(placeholder)
-            return
         }
-        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        BitmapFactory.decodeFile(file.path, bounds)
-        val target = imageView.height.takeIf { it > 0 } ?: 512
-        val scale = maxOf(1, (bounds.outHeight / target).coerceAtMost(8))
-        val options = BitmapFactory.Options().apply { inSampleSize = scale }
-        val bitmap = BitmapFactory.decodeFile(file.path, options)
-        if (bitmap != null) imageView.setImageBitmap(bitmap)
-        else imageView.setImageResource(placeholder)
     }
 }

@@ -1,6 +1,5 @@
 package com.liuzhi.android.ui.feature.plots
 
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -23,7 +22,7 @@ import com.liuzhi.android.ui.common.UiState
 import com.liuzhi.android.ui.feature.plot.PlotEditActivity
 import kotlinx.coroutines.launch
 
-/** 地块列表：三列宫格、搜索、底部菜单、带地块名的删除二次确认。 */
+/** 地块列表：三列 1:1 宫格、搜索、底部菜单、带地块名的删除二次确认（对齐 pages/plots）。 */
 class PlotListActivity : BaseActivity() {
 
     private val repository: PlotRepository = InMemoryPlotRepository()
@@ -32,6 +31,7 @@ class PlotListActivity : BaseActivity() {
 
     private lateinit var grid: GridView
     private lateinit var container: FrameLayout
+    private lateinit var emptyText: TextView
     private lateinit var adapter: PlotTileAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,6 +41,7 @@ class PlotListActivity : BaseActivity() {
 
         grid = findViewById(R.id.plotGrid)
         container = findViewById(R.id.plotContainer)
+        emptyText = findViewById(R.id.plotEmpty)
         adapter = PlotTileAdapter()
         grid.adapter = adapter
 
@@ -49,7 +50,7 @@ class PlotListActivity : BaseActivity() {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 keyword = s?.toString()?.trim().orEmpty()
-                adapter.notifyDataSetChanged()
+                refreshGrid()
             }
             override fun afterTextChanged(s: android.text.Editable?) {}
         })
@@ -78,18 +79,21 @@ class PlotListActivity : BaseActivity() {
 
     private fun load() {
         lifecycleScope.launch {
-            CommonUi.renderState(container,UiState.Loading)
+            CommonUi.renderState(container, UiState.Loading)
             try {
                 allPlots = repository.list()
-                CommonUi.renderState(container,UiState.Content)
-                if (allPlots.isEmpty()) {
-                    CommonUi.renderState(container,UiState.Empty("还没有地块，点击「新增地块」开始"))
-                }
-                adapter.notifyDataSetChanged()
+                CommonUi.renderState(container, UiState.Content)
+                refreshGrid()
             } catch (e: Exception) {
-                CommonUi.renderState(container,UiState.Error("地块加载失败：${e.message ?: "请稍后重试"}")) { load() }
+                CommonUi.renderState(container, UiState.Error("地块加载失败：${e.message ?: "请稍后重试"}")) { load() }
             }
         }
+    }
+
+    /** 空结果时仍保留「新增地块」块，只在宫格下方显示提示，与小程序一致。 */
+    private fun refreshGrid() {
+        adapter.notifyDataSetChanged()
+        emptyText.visibility = if (filteredPlots.isEmpty()) View.VISIBLE else View.GONE
     }
 
     private fun showPlotMenu(plot: Plot) {
@@ -114,7 +118,7 @@ class PlotListActivity : BaseActivity() {
         CommonUi.showConfirm(
             this,
             title = "删除地块",
-            message = "确定删除「${plot.name}」吗？删除后无法恢复。",
+            message = "确定删除「${plot.name}」这块地吗？",
             confirmText = "删除",
             danger = true
         ) {
@@ -152,9 +156,11 @@ class PlotListActivity : BaseActivity() {
             }
             val view = convertView ?: inflater.inflate(R.layout.item_plot_tile, parent, false)
             val plot = filteredPlots[position]
+            val area = if (plot.areaMu % 1.0 == 0.0) plot.areaMu.toLong().toString()
+            else plot.areaMu.toString()
             view.findViewById<TextView>(R.id.tileName).text = plot.name
             view.findViewById<TextView>(R.id.tileInfo).text =
-                "${plot.cropName.ifBlank { "未种植" }} · ${plot.areaMu}亩"
+                "${plot.cropName.ifBlank { "未种植" }} · ${area}亩"
             view.findViewById<TextView>(R.id.tileRegion).text = plot.region
             return view
         }

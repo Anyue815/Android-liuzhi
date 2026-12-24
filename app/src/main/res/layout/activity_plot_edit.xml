@@ -62,7 +62,7 @@
                 android:textSize="@dimen/text_md"
                 android:textStyle="bold" />
 
-            <TextView
+            <LinearLayout
                 android:id="@+id/varietyPicker"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -70,10 +70,26 @@
                 android:background="@drawable/bg_input"
                 android:gravity="center_vertical"
                 android:minHeight="@dimen/touch_target_min"
-                android:padding="@dimen/input_padding"
-                android:text="未选择（点此从品种库选择）"
-                android:textColor="@color/form_placeholder"
-                android:textSize="@dimen/text_md" />
+                android:orientation="horizontal"
+                android:padding="@dimen/input_padding">
+
+                <TextView
+                    android:id="@+id/varietyPickerText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="未选择（点此从品种库选择）"
+                    android:textColor="@color/form_placeholder"
+                    android:textSize="@dimen/text_md" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="›"
+                    android:textColor="@color/form_placeholder"
+                    android:textSize="@dimen/text_lg" />
+            </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -335,7 +351,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/bg_input"
-                android:hint="留空自动识别，或选择：壤土/紫色土/红壤…"
+                android:hint="留空自动识别，或手填：壤土/砂壤土/砾质壤土/红壤/紫色土/水稻土"
                 android:inputType="text"
                 android:minHeight="@dimen/touch_target_min"
                 android:padding="@dimen/input_padding"
@@ -468,6 +484,15 @@
                     android:text="解析地址"
                     android:textColor="#FFFFFF"
                     android:textSize="@dimen/text_xs" />
+
+                <TextView
+                    android:id="@+id/addressResult"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="@color/form_green"
+                    android:textSize="@dimen/text_xs"
+                    android:visibility="gone" />
             </LinearLayout>
 
             <TextView

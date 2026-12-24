@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.liuzhi.android.ui.common.SquareLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_card"
     android:gravity="center"
-    android:minHeight="112dp"
     android:orientation="vertical"
-    android:padding="10dp">
+    android:padding="8dp">
 
     <ImageView
         android:layout_width="28dp"
         android:layout_height="28dp"
         android:layout_marginBottom="4dp"
+        android:contentDescription="@null"
         android:src="@drawable/ic_pomegranate" />
 
     <TextView
@@ -21,8 +21,8 @@
         android:ellipsize="end"
         android:gravity="center"
         android:maxLines="1"
-        android:textColor="@color/text_primary"
-        android:textSize="@dimen/text_md"
+        android:textColor="@color/olive_green_dark"
+        android:textSize="@dimen/text_sm"
         android:textStyle="bold" />
 
     <TextView
@@ -46,4 +46,4 @@
         android:maxLines="1"
         android:textColor="@color/text_muted"
         android:textSize="@dimen/text_xs" />
-</LinearLayout>
+</com.liuzhi.android.ui.common.SquareLinearLayout>
