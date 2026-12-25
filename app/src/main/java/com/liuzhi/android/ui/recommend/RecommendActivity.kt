@@ -410,11 +410,11 @@ class RecommendActivity : AppCompatActivity() {
                 this,
                 if (climateOnly) {
                     listOf(
-                        "土壤" to "未匹配",
+                        "土壤" to "未匹配（非会理）",
                         "气候" to (display?.climate ?: Format.score(dimensions?.climate)),
-                        "市场" to "未匹配",
+                        "市场" to "未匹配（非会理）",
                         "成本" to "不参与评估",
-                        "经验" to Format.score(dimensions?.experience)
+                        "经验" to "不参与评估"
                     )
                 } else {
                     listOf(

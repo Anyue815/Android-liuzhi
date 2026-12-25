@@ -303,10 +303,10 @@ class GraftActivity : AppCompatActivity() {
                         if (climateOnly) {
                             listOf(
                                 "气候" to Format.score(dimensions.climate),
-                                "土壤" to "未匹配",
-                                "市场" to "未匹配",
+                                "土壤" to "未匹配（非会理）",
+                                "市场" to "未匹配（非会理）",
                                 "成本" to "不参与评估",
-                                "经验" to Format.score(dimensions.experience),
+                                "经验" to "不参与评估",
                                 "适应" to Format.score(dimensions.adapt),
                                 "抗寒" to Format.score(dimensions.cold),
                                 "裂果" to Format.score(dimensions.crack)

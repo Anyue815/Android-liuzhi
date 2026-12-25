@@ -91,7 +91,7 @@ class ChatActivity : AppCompatActivity() {
 
     private val flushTask = Runnable {
         pendingFlush = false
-        streamingTextView?.text = streamingText.toString()
+        streamingTextView?.text = streamingSnapshot()
         scrollToBottom()
     }
 
@@ -148,6 +148,7 @@ class ChatActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        preserveStreamingOnLeave()
         super.onDestroy()
         mainHandler.removeCallbacksAndMessages(null)
         chatRepo.cancel()
@@ -173,11 +174,29 @@ class ChatActivity : AppCompatActivity() {
         scrollToBottom()
     }
 
-    private fun persistHistory() {
+    private fun persistHistory(sync: Boolean = false) {
         val trimmed = messages.takeLast(30)
-        getSharedPreferences(PREFS, MODE_PRIVATE).edit()
+        val editor = getSharedPreferences(PREFS, MODE_PRIVATE).edit()
             .putString(KEY_HISTORY, gson.toJson(trimmed))
-            .apply()
+        if (sync) editor.commit() else editor.apply()
+    }
+
+    /** 离开页面时若仍在流式回答：取消请求，保留已生成部分并落盘，返回后可长按重试。 */
+    private fun preserveStreamingOnLeave() {
+        if (!streaming) return
+        streaming = false
+        finished = true
+        mainHandler.removeCallbacks(timeoutTask)
+        mainHandler.removeCallbacks(flushTask)
+        chatRepo.cancel()
+        val partial = streamingSnapshot()
+        if (messages.isNotEmpty() && messages.last().role == "ai") {
+            messages[messages.size - 1] = messages.last().copy(
+                text = partial.ifBlank { "回答中断，可重试" },
+                label = streamingLabelView?.text?.toString()?.takeIf { it.isNotBlank() }
+            )
+        }
+        persistHistory(sync = true)
     }
 
     private fun appendBubble(message: ChatMessage): Pair<TextView?, TextView> {
@@ -380,9 +399,11 @@ class ChatActivity : AppCompatActivity() {
         return dto.copy(base64 = base64, mime = "image/jpeg")
     }
 
+    private fun streamingSnapshot(): String = synchronized(streamingText) { streamingText.toString() }
+
     private fun appendDelta(delta: String) {
+        synchronized(streamingText) { streamingText.append(delta) }
         mainHandler.post {
-            streamingText.append(delta)
             if (!pendingFlush) {
                 pendingFlush = true
                 mainHandler.postDelayed(flushTask, 80)
@@ -430,7 +451,8 @@ class ChatActivity : AppCompatActivity() {
         streaming = false
         mainHandler.removeCallbacks(timeoutTask)
         mainHandler.removeCallbacks(flushTask)
-        val content = streamingText.toString().ifBlank {
+        val raw = streamingSnapshot()
+        val content = raw.ifBlank {
             when {
                 error != null -> "抱歉，$error"
                 else -> "抱歉，我暂时回答不了，请稍后再试"
@@ -446,7 +468,7 @@ class ChatActivity : AppCompatActivity() {
         }
         persistHistory()
         scrollToBottom()
-        if (error != null && streamingText.isEmpty()) UiKit.toast(this, error)
+        if (error != null && raw.isEmpty()) UiKit.toast(this, error)
         if (speakEnabled && !content.startsWith("抱歉")) tts.speak(content)
     }
 
