@@ -11,6 +11,31 @@
 
     <string name="m1_home_title">首页</string>
     <string name="m1_home_body">本页将展示：天气与风险三色条、未来三天天气、我的地块摘要（最多 2 条）、无地块时的引导。\n\n数据来自 /api/disaster-alerts/overview 与 /api/plots，接入前不显示任何示例数值。</string>
+    <string name="m1_home_subtitle">会理石榴智能决策</string>
+    <string name="m1_home_loading">正在加载地块与风险…</string>
+    <string name="m1_home_risk_danger">高危预警：%s 项风险，请尽快查看</string>
+    <string name="m1_home_risk_warning">天气提示：%s 项需要关注</string>
+    <string name="m1_home_risk_normal">天气正常，暂无风险提示</string>
+    <string name="m1_home_risk_unknown">天气暂不可用，风险暂无法判断</string>
+    <string name="m1_home_risk_empty">还没有地块，先添加地块</string>
+    <string name="m1_home_risk_action">查看详情 →</string>
+    <string name="m1_home_plots_header">我的地块</string>
+    <string name="m1_home_plots_count">共 %s 个</string>
+    <string name="m1_home_plots_empty">还没有地块。添加地块后，才能按地块判断霜冻、暴雨等风险</string>
+    <string name="m1_home_add_plot">添加地块</string>
+    <string name="m1_home_plot_name_fallback">未命名地块</string>
+    <string name="m1_home_plot_area">%s 亩</string>
+    <string name="m1_home_plot_year">%s 年种植</string>
+    <string name="m1_home_unauthorized">登录后才能查看地块与风险，请先登录</string>
+    <string name="m1_home_plot_pending">地块管理由成员2 开发，尚未接入</string>
+    <string name="m1_home_add_pending">添加地块页由成员2 开发，尚未接入</string>
+    <string name="m1_home_risk_detail_danger">点开查看每条预警的触发条件与应对措施</string>
+    <string name="m1_home_risk_detail_warning">没有高危项，点开查看需要注意的条目</string>
+    <string name="m1_home_risk_detail_normal">地块天气均已取到，当前没有触发项</string>
+    <string name="m1_home_risk_detail_unknown">天气数据没取到，这不代表安全</string>
+    <string name="m1_home_risk_detail_empty">添加地块后，才能按地块坐标判断风险</string>
+    <string name="m1_home_bagged_yes">已套袋</string>
+    <string name="m1_home_bagged_no">未套袋</string>
 
     <string name="m1_tech_title">农技</string>
     <string name="m1_tech_body">四个入口，点击进入对应页面。目标页由成员4、成员5 开发，未上线前点击只做提示。</string>

@@ -42,6 +42,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- 天气与灾害页：不在底部四入口内，从首页/生产入口进入 -->
+        <activity
+            android:name=".ui.feature.disaster.DisasterActivity"
+            android:exported="false"
+            android:label="@string/m1_disaster_title"
+            android:theme="@style/Theme.LiuzhiAndroid" />
     </application>
 
 </manifest>
