@@ -13,9 +13,10 @@ import android.widget.GridView
 import android.widget.TextView
 import androidx.lifecycle.lifecycleScope
 import com.liuzhi.android.R
-import com.liuzhi.android.data.local.InMemoryPlotRepository
 import com.liuzhi.android.data.local.PlotRepository
+import com.liuzhi.android.data.local.RemotePlotRepository
 import com.liuzhi.android.domain.model.Plot
+import com.liuzhi.android.ui.recommend.RecommendActivity
 import com.liuzhi.android.ui.common.BaseActivity
 import com.liuzhi.android.ui.common.CommonUi
 import com.liuzhi.android.ui.common.UiState
@@ -25,7 +26,7 @@ import kotlinx.coroutines.launch
 /** 地块列表：三列 1:1 宫格、搜索、底部菜单、带地块名的删除二次确认（对齐 pages/plots）。 */
 class PlotListActivity : BaseActivity() {
 
-    private val repository: PlotRepository = InMemoryPlotRepository()
+    private val repository: PlotRepository by lazy { RemotePlotRepository(this) }
     private var allPlots: List<Plot> = emptyList()
     private var keyword: String = ""
 
@@ -106,7 +107,11 @@ class PlotListActivity : BaseActivity() {
                 ) { PlotEditActivity.start(this, plot.id) },
                 CommonUi.SheetAction(
                     "品种推荐", R.drawable.ic_sprout_w, R.drawable.bg_icon_green
-                ) { toast("品种推荐页由成员4 开发，待合流后接入") },
+                ) {
+                    val intent = Intent(this, RecommendActivity::class.java)
+                    plot.id?.let { intent.putExtra("extra_plot_id", it) }
+                    startActivity(intent)
+                },
                 CommonUi.SheetAction(
                     "灾害预警", R.drawable.ic_warning_w, R.drawable.bg_icon_red
                 ) { toast("天气与灾害页由成员1 开发，待合流后接入") }
@@ -123,9 +128,13 @@ class PlotListActivity : BaseActivity() {
             danger = true
         ) {
             lifecycleScope.launch {
-                plot.id?.let { repository.delete(it) }
-                toast("已删除")
-                load()
+                try {
+                    plot.id?.let { repository.delete(it) }
+                    toast("已删除")
+                    load()
+                } catch (e: Exception) {
+                    toast("删除失败：${e.message ?: "请稍后重试"}")
+                }
             }
         }
     }

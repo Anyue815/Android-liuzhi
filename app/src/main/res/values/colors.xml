@@ -48,4 +48,15 @@
     <color name="market_up">#2F855A</color>
     <color name="market_down">#DD6B20</color>
     <color name="market_flat">#3182CE</color>
+
+    <!-- 成员4 页面补充色（与上面重名的 card_stroke/danger 已统一到视觉规范取值） -->
+    <color name="card_white">#FFFFFF</color>
+    <color name="muted">#8A9A86</color>
+    <color name="good">#3F7A3A</color>
+    <color name="warn">#B0703C</color>
+    <color name="chip_bg">#EEF3E8</color>
+    <color name="banner_good_bg">#EDF4E9</color>
+    <color name="banner_warn_bg">#FBF1E6</color>
+    <color name="banner_bad_bg">#F9EAE8</color>
+    <color name="divider">#EDEFE9</color>
 </resources>

@@ -1,9 +1,13 @@
 package com.liuzhi.android.ui.feature.plot
 
+import android.Manifest
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
+import android.provider.MediaStore
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -16,28 +20,37 @@ import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.liuzhi.android.R
-import com.liuzhi.android.data.local.InMemoryPlotRepository
+import com.liuzhi.android.core.ui.UiKit
+import com.liuzhi.android.core.util.ImageTools
+import com.liuzhi.android.core.util.VoiceRecorder
+import com.liuzhi.android.data.dto.VarietyBriefDto
+import com.liuzhi.android.data.local.GeoPlaceDto
 import com.liuzhi.android.data.local.PlotRepository
-import com.liuzhi.android.data.local.PreviewVarietyCatalog
-import com.liuzhi.android.data.local.VarietyCatalog
+import com.liuzhi.android.data.local.RemotePlotRepository
+import com.liuzhi.android.data.repo.CommonRepo
 import com.liuzhi.android.domain.model.Plot
 import com.liuzhi.android.domain.model.VarietyOption
 import com.liuzhi.android.ui.common.BaseActivity
 import com.liuzhi.android.ui.common.CommonUi
 import com.liuzhi.android.util.LocationHelper
 import kotlinx.coroutines.launch
+import java.io.File
 import java.util.Calendar
 
 /** 地块详情/编辑：照搬小程序 pages/plot 的字段、口径与交互。 */
 class PlotEditActivity : BaseActivity() {
 
-    private val repository: PlotRepository = InMemoryPlotRepository()
-    private val varietyCatalog: VarietyCatalog by lazy {
-        PreviewVarietyCatalog(resources.getStringArray(R.array.preview_varieties).toList())
-    }
+    private val repository: PlotRepository by lazy { RemotePlotRepository(this) }
+    private val commonRepo: CommonRepo by lazy { CommonRepo(this) }
+    private val recorder by lazy { VoiceRecorder(this) }
     private var editId: Long? = null
     private var baggedIndex = 0 // 0 未设置，1 套袋，2 未套袋
     private var locMode = "profile" // profile / gps / custom
@@ -63,6 +76,18 @@ class PlotEditActivity : BaseActivity() {
     private lateinit var locTip: TextView
 
     private val currentYear = Calendar.getInstance().get(Calendar.YEAR)
+    private var cameraSource: File? = null
+    private lateinit var btnVoiceText: TextView
+
+    private val takePictureLauncher: ActivityResultLauncher<Uri> =
+        registerForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+            val source = cameraSource ?: return@registerForActivityResult
+            if (ok) recognizeImage(source)
+        }
+    private val pickImageLauncher: ActivityResultLauncher<String> =
+        registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+            if (uri != null) recognizeImage(uri)
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -98,9 +123,10 @@ class PlotEditActivity : BaseActivity() {
         )
 
         varietyPicker.setOnClickListener { showVarietySheet() }
-        findViewById<View>(R.id.btnCamera).setOnClickListener { recognitionHint("拍照识别") }
-        findViewById<View>(R.id.btnAlbum).setOnClickListener { recognitionHint("相册识别") }
-        findViewById<View>(R.id.btnVoice).setOnClickListener { recognitionHint("语音录入") }
+        btnVoiceText = findViewById(R.id.btnVoiceText)
+        findViewById<View>(R.id.btnCamera).setOnClickListener { takePhoto() }
+        findViewById<View>(R.id.btnAlbum).setOnClickListener { pickAlbum() }
+        findViewById<View>(R.id.btnVoice).setOnClickListener { toggleRecord() }
 
         // 手填品种名时解除与品种库的绑定，避免 id 与文本不一致（对齐小程序 input）
         fieldCropName.addTextChangedListener(object : android.text.TextWatcher {
@@ -131,19 +157,7 @@ class PlotEditActivity : BaseActivity() {
         findViewById<View>(R.id.locGps).setOnClickListener { setLocMode("gps") }
         findViewById<View>(R.id.locCustom).setOnClickListener { setLocMode("custom") }
         setLocMode("profile")
-        findViewById<View>(R.id.btnGeocode).setOnClickListener {
-            val addr = fieldAddress.text.toString().trim()
-            if (addr.isEmpty()) {
-                toast("请输入地址")
-                return@setOnClickListener
-            }
-            CommonUi.showConfirm(
-                this,
-                "地址解析",
-                "地理编码接口 /api/weather/geocode 由成员1 维护，待网络层接入后启用。当前可先手动填写所在区域。",
-                confirmText = "知道了"
-            ) {}
-        }
+        findViewById<View>(R.id.btnGeocode).setOnClickListener { geocodeAddress() }
 
         listOf(fieldName, fieldCropName, fieldArea, fieldYear, fieldSoil, fieldAddress)
             .forEach { field ->
@@ -155,43 +169,221 @@ class PlotEditActivity : BaseActivity() {
         findViewById<View>(R.id.btnSave).setOnClickListener { submit() }
 
         lifecycleScope.launch {
-            varieties = varietyCatalog.list()
+            try {
+                varieties = repository.varieties().map { it.toOption() }
+            } catch (e: Exception) {
+                toast("品种库加载失败：${e.message ?: "请稍后重试"}")
+            }
             editId?.let { load(it) }
         }
     }
 
+    private fun VarietyBriefDto.toOption(): VarietyOption = VarietyOption(
+        id = id,
+        name = name.orEmpty(),
+        origin = listOfNotNull(origin, zone).filter { it.isNotBlank() }.distinct().joinToString(" · "),
+        harvestStart = null,
+        paramNote = ""
+    )
+
     private fun load(id: Long) {
         lifecycleScope.launch {
-            val plot = repository.get(id) ?: return@launch
-            fieldName.setText(plot.name)
-            fieldCropName.setText(plot.cropName)
-            fieldArea.setText(if (plot.areaMu > 0) formatArea(plot.areaMu) else "")
-            fieldYear.setText(plot.plantYear?.toString().orEmpty())
-            fieldSoil.setText(plot.soilType.orEmpty())
-            latitude = plot.latitude
-            longitude = plot.longitude
-            region = plot.region
-            plot.varietyId?.let { vid -> varieties.firstOrNull { it.id == vid }?.let { setSelectedVariety(it) } }
-            setBaggedIndex(if (plot.bagged == null) 0 else if (plot.bagged == 1) 1 else 2)
-            if (plot.region.isNotBlank()) {
-                setLocMode("custom")
-                fieldAddress.setText(plot.region)
-            }
-            showLocTip(
-                if (latitude != null && longitude != null) {
-                    "当前位置：${String.format("%.4f", latitude)}, ${String.format("%.4f", longitude)}"
-                } else {
-                    "暂未设置位置"
+            try {
+                val plot = repository.get(id) ?: run {
+                    toast("地块不存在或无权访问")
+                    return@launch
                 }
-            )
+                fieldName.setText(plot.name)
+                fieldCropName.setText(plot.cropName)
+                fieldArea.setText(if (plot.areaMu > 0) formatArea(plot.areaMu) else "")
+                fieldYear.setText(plot.plantYear?.toString().orEmpty())
+                fieldSoil.setText(plot.soilType.orEmpty())
+                latitude = plot.latitude
+                longitude = plot.longitude
+                region = plot.region
+                plot.varietyId?.let { vid -> varieties.firstOrNull { it.id == vid }?.let { setSelectedVariety(it) } }
+                setBaggedIndex(if (plot.bagged == null) 0 else if (plot.bagged == 1) 1 else 2)
+                if (plot.region.isNotBlank()) {
+                    setLocMode("custom")
+                    fieldAddress.setText(plot.region)
+                }
+                showLocTip(
+                    if (latitude != null && longitude != null) {
+                        "当前位置：${String.format("%.4f", latitude)}, ${String.format("%.4f", longitude)}"
+                    } else {
+                        "暂未设置位置"
+                    }
+                )
+            } catch (e: Exception) {
+                toast("地块加载失败：${e.message ?: "请稍后重试"}")
+            }
         }
     }
 
     private fun formatArea(value: Double): String =
         if (value % 1.0 == 0.0) value.toLong().toString() else value.toString()
 
-    private fun recognitionHint(feature: String) {
-        CommonUi.toast(this, "$feature 入口已就位，待成员1 网络层与识别接口接入后启用")
+    /** 拍照识别：FileProvider 提供临时图，拍摄后压缩上传 /api/recognition/image。 */
+    private fun takePhoto() {
+        try {
+            val file = ImageTools.newCacheFile(this, "plot-camera")
+            cameraSource = file
+            val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
+            takePictureLauncher.launch(uri)
+        } catch (e: Exception) {
+            toast("无法打开摄像头：${e.message ?: "请检查相机权限"}")
+        }
+    }
+
+    private fun pickAlbum() {
+        try {
+            pickImageLauncher.launch("image/*")
+        } catch (e: Exception) {
+            toast("无法打开相册：${e.message ?: "请重试"}")
+        }
+    }
+
+    private fun recognizeImage(uri: Uri) {
+        lifecycleScope.launch {
+            try {
+                val source = ImageTools.newCacheFile(this@PlotEditActivity, "plot-album")
+                contentResolver.openInputStream(uri)?.use { input ->
+                    source.outputStream().use { output -> input.copyTo(output) }
+                } ?: throw IllegalStateException("无法读取所选图片")
+                recognizeImage(source)
+            } catch (e: Exception) {
+                toast("图片读取失败：${e.message ?: "请重试"}")
+            }
+        }
+    }
+
+    private fun recognizeImage(source: File) {
+        lifecycleScope.launch {
+            val dialog = UiKit.loading(this@PlotEditActivity, "识别中…")
+            dialog.show()
+            try {
+                val compressed = ImageTools.compress(
+                    source, ImageTools.newCacheFile(this@PlotEditActivity, "plot-upload")
+                )
+                val result = commonRepo.recognizeImage(compressed)
+                val cropName = result.fields?.cropName
+                applyRecognitionResult(cropName, result.description)
+            } catch (e: Exception) {
+                toast("识别失败：${e.message ?: "请重试"}")
+            } finally {
+                dialog.dismiss()
+            }
+        }
+    }
+
+    private fun applyRecognitionResult(cropName: String?, description: String?) {
+        if (!cropName.isNullOrBlank()) {
+            fieldCropName.setText(cropName)
+            clearSelectedVariety()
+        }
+        val message = description?.takeIf { it.isNotBlank() }
+            ?: if (cropName.isNullOrBlank()) "已识别" else "识别作物：$cropName"
+        CommonUi.showConfirm(this, "识别结果", message, confirmText = "知道了") {}
+    }
+
+    /** 点按式录音，对齐小程序 startRecord/stopRecord，最长 10 秒。 */
+    private fun toggleRecord() {
+        if (recorder.isRecording) {
+            val file = recorder.stop()
+            btnVoiceText.text = "语音录入"
+            if (file != null) recognizeVoice(file) else toast("未录到声音，请重试")
+            return
+        }
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), REQ_RECORD_AUDIO)
+            return
+        }
+        try {
+            recorder.start()
+            btnVoiceText.text = "停止录音"
+            toast("正在录音，点按结束（最长 10 秒）")
+            scroll.postDelayed({
+                if (recorder.isRecording) toggleRecord()
+            }, 10_000L)
+        } catch (e: Exception) {
+            toast("无法启动录音：${e.message ?: "请检查麦克风权限"}")
+        }
+    }
+
+    private fun recognizeVoice(file: File) {
+        lifecycleScope.launch {
+            val dialog = UiKit.loading(this@PlotEditActivity, "识别中…")
+            dialog.show()
+            try {
+                val result = repository.recognizeVoice(file)
+                val cropName = result.fields?.cropName
+                if (!cropName.isNullOrBlank()) {
+                    fieldCropName.setText(cropName)
+                    clearSelectedVariety()
+                }
+                val message = listOfNotNull(
+                    result.transcript?.takeIf { it.isNotBlank() },
+                    cropName?.let { "识别作物：$it" }
+                ).joinToString("\n").ifBlank { "已识别" }
+                CommonUi.showConfirm(this@PlotEditActivity, "语音识别结果", message, confirmText = "知道了") {}
+            } catch (e: Exception) {
+                toast("识别失败：${e.message ?: "请重试"}")
+            } finally {
+                dialog.dismiss()
+            }
+        }
+    }
+
+    /** 地址解析：/api/weather/geocode，选中结果回填区域与经纬度。 */
+    private fun geocodeAddress() {
+        val addr = fieldAddress.text.toString().trim()
+        if (addr.isEmpty()) {
+            toast("请输入地址")
+            return
+        }
+        lifecycleScope.launch {
+            val dialog = UiKit.loading(this@PlotEditActivity, "解析中…")
+            dialog.show()
+            try {
+                val places = repository.geocode(addr)
+                dialog.dismiss()
+                if (places.isEmpty()) {
+                    toast("未找到匹配地点，请手动填写所在区域")
+                    return@launch
+                }
+                val labels = places.map { p ->
+                    listOfNotNull(
+                        p.name,
+                        listOfNotNull(p.admin1, p.admin2).joinToString(" ").ifBlank { null }
+                    ).joinToString(" · ")
+                }
+                AlertDialog.Builder(this@PlotEditActivity)
+                    .setTitle("选择所在区域")
+                    .setItems(labels.toTypedArray()) { _, which ->
+                        val place = places[which]
+                        fieldAddress.setText(place.name.orEmpty())
+                        if (place.latitude != null && place.longitude != null) {
+                            latitude = place.latitude
+                            longitude = place.longitude
+                        }
+                        setLocMode("custom")
+                        showLocTip(
+                            if (latitude != null && longitude != null) {
+                                "已解析：${place.name}（${String.format("%.4f", latitude)}, ${String.format("%.4f", longitude)}）"
+                            } else {
+                                "已解析：${place.name}，坐标未返回，可点「当前GPS」补充"
+                            }
+                        )
+                    }
+                    .setNegativeButton("取消", null)
+                    .show()
+            } catch (e: Exception) {
+                dialog.dismiss()
+                toast("地址解析失败：${e.message ?: "请稍后重试"}")
+            }
+        }
     }
 
     private fun toast(message: String) = CommonUi.toast(this, message)
@@ -276,6 +468,14 @@ class PlotEditActivity : BaseActivity() {
         grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == REQ_RECORD_AUDIO) {
+            if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) {
+                toggleRecord()
+            } else {
+                toast("需要麦克风权限才能语音录入")
+            }
+            return
+        }
         LocationHelper.handlePermissionResult(
             requestCode,
             grantResults,
@@ -502,7 +702,6 @@ class PlotEditActivity : BaseActivity() {
             soilType = fieldSoil.text.toString().trim().ifBlank { null },
             latitude = latitude,
             longitude = longitude,
-            // TODO(m5): 品种库接口就绪后使用真实品种 ID；当前为 UI 预览序号
             varietyId = selectedVariety?.id,
             plantYear = fieldYear.text.toString().trim().toIntOrNull(),
             bagged = when (baggedIndex) {
@@ -532,8 +731,14 @@ class PlotEditActivity : BaseActivity() {
         return if (value > 0) value else null
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        recorder.cancel()
+    }
+
     companion object {
         private const val EXTRA_PLOT_ID = "extra_plot_id"
+        private const val REQ_RECORD_AUDIO = 2402
 
         fun start(context: Context, plotId: Long? = null) {
             val intent = Intent(context, PlotEditActivity::class.java)

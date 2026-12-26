@@ -23,15 +23,4 @@
         <item>砖红壤</item>
     </string-array>
 
-    <!-- 品种选择弹层的 UI 预览数据；成员5 的 /api/varieties 就绪后替换为真实接口 -->
-    <string-array name="preview_varieties">
-        <item>会理青皮软籽</item>
-        <item>突尼斯软籽</item>
-        <item>中石榴1号</item>
-        <item>中石榴4号</item>
-        <item>临潼天红蛋</item>
-        <item>叶城大籽</item>
-        <item>蒙自甜绿籽</item>
-        <item>玛瑙籽</item>
-    </string-array>
 </resources>
