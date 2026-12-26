@@ -118,7 +118,8 @@ class HomeFragment : Fragment() {
             ""
         }
 
-        val showEmpty = state.plotTotal == 0 && !state.unauthorized
+        // 只有地块接口确实成功、且真的 0 条时才算"没有地块"；网络失败不能冒充空数据
+        val showEmpty = state.plotsLoaded && state.plotTotal == 0 && !state.unauthorized
         views.tvPlotsEmpty.isVisible = showEmpty
         views.btnAddPlot.isVisible = showEmpty
 

@@ -8,6 +8,8 @@ import com.liuzhi.android.data.remote.ApiResult
 import com.liuzhi.android.data.remote.ApiService
 import com.liuzhi.android.data.remote.dto.CurrentWeatherDto
 import com.liuzhi.android.data.remote.dto.DisasterOverviewDto
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 
 /**
  * 天气与灾害的数据入口。
@@ -35,14 +37,16 @@ class WeatherRepository(
         val gps = runCatching { locationResolver.lastKnown() }.getOrNull()
         val geo = if (gps != null) gps else resolveFromPlots()
 
-        val weather = geo?.let {
-            ApiClient.call { service.currentWeather(it.lat, it.lng) }
+        // 天气与总览互不依赖，并行取；无坐标时只在总览上少两个参数
+        return coroutineScope {
+            val weatherJob = geo?.let {
+                async { ApiClient.call { service.currentWeather(it.lat, it.lng) } }
+            }
+            val overviewJob = async {
+                ApiClient.call { service.disasterOverview(geo?.lat, geo?.lng) }
+            }
+            Snapshot(geo, hasPermission, weatherJob?.await(), overviewJob.await())
         }
-        val overview = ApiClient.call {
-            service.disasterOverview(geo?.lat, geo?.lng)
-        }
-
-        return Snapshot(geo, hasPermission, weather, overview)
     }
 
     private suspend fun resolveFromPlots(): GeoPoint? {

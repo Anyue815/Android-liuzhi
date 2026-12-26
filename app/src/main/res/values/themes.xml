@@ -2,6 +2,9 @@
     <style name="Theme.LiuzhiAndroid" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/olive_green</item>
         <item name="colorOnPrimary">#FFFFFF</item>
+        <!-- 底部导航选中底色与按下色，避免 Material3 默认的紫色胶囊 -->
+        <item name="colorSecondaryContainer">@color/nav_indicator</item>
+        <item name="colorOnSecondaryContainer">@color/olive_green_dark</item>
         <item name="android:windowBackground">@color/page_background</item>
         <item name="android:statusBarColor">@color/olive_green</item>
         <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>

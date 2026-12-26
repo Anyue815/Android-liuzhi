@@ -5,6 +5,8 @@ import com.liuzhi.android.data.remote.ApiResult
 import com.liuzhi.android.data.remote.ApiService
 import com.liuzhi.android.data.remote.dto.DisasterOverviewDto
 import com.liuzhi.android.data.remote.dto.PlotDto
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 
 /**
  * 首页数据：地块列表 + 灾害总览。
@@ -22,9 +24,10 @@ class HomeRepository(private val service: ApiService) {
         val overview: ApiResult<DisasterOverviewDto>
     )
 
-    suspend fun load(): Snapshot {
-        val plots = ApiClient.call { service.plots() }
-        val overview = ApiClient.call { service.disasterOverview() }
-        return Snapshot(plots, overview)
+    /** 两个接口互不依赖，并行取，失败时能更快出提示。 */
+    suspend fun load(): Snapshot = coroutineScope {
+        val plotsJob = async { ApiClient.call { service.plots() } }
+        val overviewJob = async { ApiClient.call { service.disasterOverview() } }
+        Snapshot(plotsJob.await(), overviewJob.await())
     }
 }

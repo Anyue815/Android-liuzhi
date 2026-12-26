@@ -13,4 +13,6 @@
     <color name="level_unknown">#9E9E9E</color>
     <color name="card_background">#FFFFFF</color>
     <color name="card_stroke">#E8E3D8</color>
+    <!-- 底部导航选中态背景：Material3 默认取 colorSecondaryContainer，默认是紫色，改为淡橄榄 -->
+    <color name="nav_indicator">#DDE7D0</color>
 </resources>

@@ -26,6 +26,8 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         val loading: Boolean = false,
         val plots: List<PlotDto> = emptyList(),
         val plotTotal: Int = 0,
+        /** 地块接口是否真的成功返回。失败时不能显示"还没有地块"，那是两回事。 */
+        val plotsLoaded: Boolean = false,
         val summary: String? = null,
         val alertTotal: Int = 0,
         val unauthorized: Boolean = false,
@@ -85,6 +87,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             loading = false,
             plots = plots.take(MAX_PREVIEW_PLOTS),
             plotTotal = plots.size,
+            plotsLoaded = snapshot.plots is ApiResult.Success,
             summary = overview?.summary,
             alertTotal = overview?.total ?: 0,
             unauthorized = unauthorized,
