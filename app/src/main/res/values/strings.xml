@@ -2,4 +2,139 @@
     <string name="app_name">榴知</string>
     <string name="home_subtitle">会理石榴智能决策 Android 客户端</string>
     <string name="home_base_status">工程底座已启动。\n\n后续按 docs/团队分工与协作规范.md 推进：成员1维护公共网络层与底座，成员2–5按模块开发页面并对接现有后端接口。</string>
+
+    <!-- 成员1 模块文案，统一 m1_ 前缀，避免与其他成员 strings 冲突 -->
+    <string name="m1_nav_home">首页</string>
+    <string name="m1_nav_tech">农技</string>
+    <string name="m1_nav_production">生产</string>
+    <string name="m1_nav_profile">我的</string>
+
+    <string name="m1_home_title">首页</string>
+    <string name="m1_home_body">本页将展示：天气与风险三色条、未来三天天气、我的地块摘要（最多 2 条）、无地块时的引导。\n\n数据来自 /api/disaster-alerts/overview 与 /api/plots，接入前不显示任何示例数值。</string>
+    <string name="m1_home_subtitle">会理石榴智能决策</string>
+    <string name="m1_home_loading">正在加载地块与风险…</string>
+    <string name="m1_home_risk_danger">高危预警：%s 项风险，请尽快查看</string>
+    <string name="m1_home_risk_warning">天气提示：%s 项需要关注</string>
+    <string name="m1_home_risk_normal">天气正常，暂无风险提示</string>
+    <string name="m1_home_risk_unknown">天气暂不可用，风险暂无法判断</string>
+    <string name="m1_home_risk_empty">还没有地块，先添加地块</string>
+    <string name="m1_home_risk_action">查看详情 →</string>
+    <string name="m1_home_plots_header">我的地块</string>
+    <string name="m1_home_plots_count">共 %s 个</string>
+    <string name="m1_home_plots_empty">还没有地块。添加地块后，才能按地块判断霜冻、暴雨等风险</string>
+    <string name="m1_home_add_plot">添加地块</string>
+    <string name="m1_home_plot_name_fallback">未命名地块</string>
+    <string name="m1_home_plot_area">%s 亩</string>
+    <string name="m1_home_plot_year">%s 年种植</string>
+    <string name="m1_home_unauthorized">登录后才能查看地块与风险，请先登录</string>
+    <string name="m1_home_plot_pending">地块管理由成员2 开发，尚未接入</string>
+    <string name="m1_home_add_pending">添加地块页由成员2 开发，尚未接入</string>
+    <string name="m1_home_risk_detail_danger">点开查看每条预警的触发条件与应对措施</string>
+    <string name="m1_home_risk_detail_warning">没有高危项，点开查看需要注意的条目</string>
+    <string name="m1_home_risk_detail_normal">地块天气均已取到，当前没有触发项</string>
+    <string name="m1_home_risk_detail_unknown">天气数据没取到，这不代表安全</string>
+    <string name="m1_home_risk_detail_empty">添加地块后，才能按地块坐标判断风险</string>
+    <string name="m1_home_bagged_yes">已套袋</string>
+    <string name="m1_home_bagged_no">未套袋</string>
+
+    <string name="m1_tech_title">农技</string>
+    <string name="m1_tech_body">四个入口，点击进入对应页面。目标页由成员4、成员5 开发，未上线前点击只做提示。</string>
+    <string name="m1_entry_chat">农技问答</string>
+    <string name="m1_entry_varieties">品种库</string>
+    <string name="m1_entry_pests">病虫害</string>
+    <string name="m1_entry_grafting">引种嫁接</string>
+
+    <string name="m1_production_title">生产</string>
+    <string name="m1_production_body">四个入口，点击进入对应页面。目标页由成员2、成员4、成员5 开发，未上线前点击只做提示。</string>
+    <string name="m1_entry_plots">我的地块</string>
+    <string name="m1_entry_weather">天气与风险</string>
+    <string name="m1_entry_calendar">农事历</string>
+    <string name="m1_entry_market">市场行情</string>
+
+    <string name="m1_pending_target">该页面由%s开发，尚未接入</string>
+
+    <!-- 天气与灾害页 -->
+    <string name="m1_disaster_title">天气与灾害</string>
+    <string name="m1_disaster_refresh">刷新</string>
+    <string name="m1_disaster_loading">正在获取天气与预警…</string>
+    <string name="m1_disaster_use_location">使用定位</string>
+    <string name="m1_disaster_no_coord">没有可用坐标，无法查询实时天气</string>
+    <string name="m1_disaster_location_gps">天气取自当前位置</string>
+    <string name="m1_disaster_location_plot">定位未开启，天气取自地块「%s」的坐标</string>
+    <string name="m1_disaster_need_location">开启定位后可查看所在地实时天气；现在只能依据地块坐标推算</string>
+    <string name="m1_disaster_temp_unknown">--</string>
+    <string name="m1_disaster_temp_unit">%s℃</string>
+    <string name="m1_disaster_feels">体感 %s℃ · 湿度 %s%</string>
+    <string name="m1_disaster_feels_null">体感与湿度暂无</string>
+    <string name="m1_disaster_weather_none">实时天气未获取到</string>
+    <string name="m1_disaster_live">实时 · %s</string>
+    <string name="m1_disaster_cached">缓存结果 · %s</string>
+    <string name="m1_disaster_stale">为上次结果 · %s</string>
+    <string name="m1_disaster_fail_reason">天气取数失败：%s</string>
+    <string name="m1_disaster_summary_empty_title">还没有地块</string>
+    <string name="m1_disaster_summary_empty_body">先添加地块，才能按地块坐标判断霜冻、暴雨等风险</string>
+    <string name="m1_disaster_summary_unknown_title">天气取数失败，无法判断风险</string>
+    <string name="m1_disaster_summary_unknown_body">%s 个地块的天气都没取到，稍后重试；此状态不代表安全</string>
+    <string name="m1_disaster_summary_danger_title">有高风险预警</string>
+    <string name="m1_disaster_summary_danger_body">共 %s 条预警，最高等级为高危，请按措施执行</string>
+    <string name="m1_disaster_summary_warning_title">有需要注意的预警</string>
+    <string name="m1_disaster_summary_warning_body">共 %s 条预警，无高危项</string>
+    <string name="m1_disaster_summary_normal_title">暂无灾害预警</string>
+    <string name="m1_disaster_summary_normal_body">%s 个地块的天气均已取到，当前无触发项</string>
+    <string name="m1_disaster_summary_meta">地块 %s 个 · 天气成功 %s · 失败 %s</string>
+    <string name="m1_disaster_alerts_header">预警详情</string>
+    <string name="m1_disaster_alerts_empty">当前无预警条目</string>
+    <string name="m1_disaster_skipped">%s 个地块因天气缺失未参与判断：%s</string>
+    <string name="m1_disaster_error_unauthorized">登录已失效，请重新登录后查看天气与预警</string>
+    <string name="m1_disaster_error_network">%s</string>
+    <string name="m1_disaster_level_high">高危</string>
+    <string name="m1_disaster_level_medium">注意</string>
+    <string name="m1_disaster_level_low">提示</string>
+    <string name="m1_disaster_trigger">触发：%s</string>
+    <string name="m1_disaster_impact">影响：%s</string>
+    <string name="m1_disaster_measures">措施：%s</string>
+    <string name="m1_disaster_source">来源：%s</string>
+    <string name="m1_disaster_no_plot_name">未命名地块</string>
+    <string name="m1_disaster_date">%s</string>
+    <string name="m1_disaster_alert_untitled">预警（未命名）</string>
+    <string name="m1_disaster_location_denied">未获得定位权限，继续使用地块坐标</string>
+
+    <!-- WMO 天气码（Open-Meteo weather_code） -->
+    <string name="m1_wmo_0">晴</string>
+    <string name="m1_wmo_1">大部晴朗</string>
+    <string name="m1_wmo_2">多云</string>
+    <string name="m1_wmo_3">阴</string>
+    <string name="m1_wmo_45">雾</string>
+    <string name="m1_wmo_48">雾凇</string>
+    <string name="m1_wmo_51">小毛毛雨</string>
+    <string name="m1_wmo_53">毛毛雨</string>
+    <string name="m1_wmo_55">大毛毛雨</string>
+    <string name="m1_wmo_56">冻毛毛雨</string>
+    <string name="m1_wmo_57">强冻毛毛雨</string>
+    <string name="m1_wmo_61">小雨</string>
+    <string name="m1_wmo_63">中雨</string>
+    <string name="m1_wmo_65">大雨</string>
+    <string name="m1_wmo_66">冻雨</string>
+    <string name="m1_wmo_67">强冻雨</string>
+    <string name="m1_wmo_71">小雪</string>
+    <string name="m1_wmo_73">中雪</string>
+    <string name="m1_wmo_75">大雪</string>
+    <string name="m1_wmo_77">米雪</string>
+    <string name="m1_wmo_80">小阵雨</string>
+    <string name="m1_wmo_81">阵雨</string>
+    <string name="m1_wmo_82">强阵雨</string>
+    <string name="m1_wmo_85">小阵雪</string>
+    <string name="m1_wmo_86">强阵雪</string>
+    <string name="m1_wmo_95">雷阵雨</string>
+    <string name="m1_wmo_96">雷阵雨伴小冰雹</string>
+    <string name="m1_wmo_99">雷阵雨伴大冰雹</string>
+    <string name="m1_wmo_unknown">天气现象未知</string>
+
+    <string name="m1_network_ok">网络层已连通：%s（%s）</string>
+    <string name="m1_network_fail">网络自检未通过：%s</string>
+    <string name="m1_network_checking">正在检查后端连通性…</string>
+    <string name="m1_network_check">后端连通性自检</string>
+
+    <string name="m1_profile_title">我的</string>
+    <string name="m1_profile_body">本页由成员3 开发（登录/注册、我的、使用帮助），上线前此处为占位，不展示任何示例数据。</string>
 </resources>

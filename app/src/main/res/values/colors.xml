@@ -4,4 +4,13 @@
     <color name="page_background">#FCFAF5</color>
     <color name="text_primary">#2D3A2D</color>
     <color name="text_secondary">#6B8060</color>
+
+    <!-- 灾害等级配色：与小程序三色条一致（高危红 / 注意橙 / 正常绿 / 未知灰） -->
+    <color name="level_high">#C0392B</color>
+    <color name="level_medium">#E67E22</color>
+    <color name="level_low">#8A9A7B</color>
+    <color name="level_normal">#2E7D32</color>
+    <color name="level_unknown">#9E9E9E</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="card_stroke">#E8E3D8</color>
 </resources>

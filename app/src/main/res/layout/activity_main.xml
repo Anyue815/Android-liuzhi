@@ -1,37 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/page_background"
-    android:gravity="center_vertical"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/tvTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/app_name"
-        android:textColor="@color/text_primary"
-        android:textSize="32sp"
-        android:textStyle="bold" />
+    <!-- 四入口容器：首页 / 农技 / 生产 / 我的，对应小程序 custom-tab-bar -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/fragmentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
-    <TextView
-        android:id="@+id/tvSubtitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="@string/home_subtitle"
-        android:textColor="@color/olive_green"
-        android:textSize="16sp" />
-
-    <TextView
-        android:id="@+id/tvStatus"
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:lineSpacingExtra="4dp"
-        android:text="@string/home_base_status"
-        android:textColor="@color/text_secondary"
-        android:textSize="14sp" />
+        android:background="@color/page_background"
+        app:itemIconTint="@color/m1_nav_item_color"
+        app:itemTextColor="@color/m1_nav_item_color"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/m1_bottom_nav" />
 </LinearLayout>
