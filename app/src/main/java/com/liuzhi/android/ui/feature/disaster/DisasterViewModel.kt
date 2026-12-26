@@ -72,11 +72,16 @@ class DisasterViewModel(application: Application) : AndroidViewModel(application
     private fun render(snapshot: WeatherRepository.Snapshot): UiState {
         val app = getApplication<Application>()
 
-        val (labelRes, labelArg) = when (snapshot.geo?.source) {
-            GeoPoint.Source.GPS -> R.string.m1_disaster_location_gps to null
-            GeoPoint.Source.PLOT -> R.string.m1_disaster_location_plot to
-                (snapshot.geo.plotName ?: app.getString(R.string.m1_disaster_no_plot_name))
-            null -> R.string.m1_disaster_no_coord to null
+        // 无坐标时不设来源说明：天气卡位置已经有"没有可用坐标"的提示，避免同一句话出现两遍
+        val labelRes: Int? = when (snapshot.geo?.source) {
+            GeoPoint.Source.GPS -> R.string.m1_disaster_location_gps
+            GeoPoint.Source.PLOT -> R.string.m1_disaster_location_plot
+            null -> null
+        }
+        val labelArg: String? = when (snapshot.geo?.source) {
+            GeoPoint.Source.PLOT ->
+                snapshot.geo.plotName ?: app.getString(R.string.m1_disaster_no_plot_name)
+            else -> null
         }
 
         val weather = when (val result = snapshot.weather) {
