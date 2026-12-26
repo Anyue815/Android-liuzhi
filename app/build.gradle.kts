@@ -19,15 +19,27 @@ android {
     }
 
     buildTypes {
+        debug {
+            // 真机 USB 调试：adb reverse tcp:3000 tcp:3000；模拟器由 Environment 自动换成 10.0.2.2
+            buildConfigField("String", "BASE_URL", "\"http://127.0.0.1:3000\"")
+        }
+        create("staging") {
+            initWith(getByName("debug"))
+            // 线上演示环境，明文 HTTP 已在 network_security_config.xml 白名单放行
+            buildConfigField("String", "BASE_URL", "\"http://106.52.196.104\"")
+            matchingFallbacks += listOf("debug")
+        }
         release {
             optimization {
                 enable = false
             }
+            buildConfigField("String", "BASE_URL", "\"https://liuzhi815.cn\"")
         }
     }
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 
     compileOptions {

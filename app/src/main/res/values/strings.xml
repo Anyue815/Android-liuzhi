@@ -2,4 +2,39 @@
     <string name="app_name">榴知</string>
     <string name="home_subtitle">会理石榴智能决策 Android 客户端</string>
     <string name="home_base_status">工程底座已启动。\n\n后续按 docs/团队分工与协作规范.md 推进：成员1维护公共网络层与底座，成员2–5按模块开发页面并对接现有后端接口。</string>
+
+    <!-- 成员1 模块文案，统一 m1_ 前缀，避免与其他成员 strings 冲突 -->
+    <string name="m1_nav_home">首页</string>
+    <string name="m1_nav_tech">农技</string>
+    <string name="m1_nav_production">生产</string>
+    <string name="m1_nav_profile">我的</string>
+
+    <string name="m1_home_title">首页</string>
+    <string name="m1_home_body">本页将展示：天气与风险三色条、未来三天天气、我的地块摘要（最多 2 条）、无地块时的引导。\n\n数据来自 /api/disaster-alerts/overview 与 /api/plots，接入前不显示任何示例数值。</string>
+
+    <string name="m1_tech_title">农技</string>
+    <string name="m1_tech_body">四个入口，点击进入对应页面。目标页由成员4、成员5 开发，未上线前点击只做提示。</string>
+    <string name="m1_entry_chat">农技问答</string>
+    <string name="m1_entry_varieties">品种库</string>
+    <string name="m1_entry_pests">病虫害</string>
+    <string name="m1_entry_grafting">引种嫁接</string>
+
+    <string name="m1_production_title">生产</string>
+    <string name="m1_production_body">四个入口，点击进入对应页面。目标页由成员2、成员4、成员5 开发，未上线前点击只做提示。</string>
+    <string name="m1_entry_plots">我的地块</string>
+    <string name="m1_entry_weather">天气与风险</string>
+    <string name="m1_entry_calendar">农事历</string>
+    <string name="m1_entry_market">市场行情</string>
+
+    <string name="m1_disaster_title">天气与灾害</string>
+    <string name="m1_disaster_body">本页将展示：实时天气、未来三天预报（含今天）、当月农事、预警颜色说明。\n\n天气取不到时显示原因与重试，数据过期提示"为最近一次结果"，不显示假数值。接口 /api/weather/current 与 /api/disaster-alerts。</string>
+
+    <string name="m1_pending_target">该页面由%s开发，尚未接入</string>
+    <string name="m1_network_ok">网络层已连通：%s（%s）</string>
+    <string name="m1_network_fail">网络自检未通过：%s</string>
+    <string name="m1_network_checking">正在检查后端连通性…</string>
+    <string name="m1_network_check">后端连通性自检</string>
+
+    <string name="m1_profile_title">我的</string>
+    <string name="m1_profile_body">本页由成员3 开发（登录/注册、我的、使用帮助），上线前此处为占位，不展示任何示例数据。</string>
 </resources>
